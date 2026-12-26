@@ -1,0 +1,21 @@
+name: Compilar mod
+on: [push, workflow_dispatch]
+
+jobs:
+  compilar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: unzip -o *.zip -d proyecto
+      - run: bash gradlew build
+        working-directory: proyecto
+      - uses: actions/upload-artifact@v7
+        with:
+          name: mod-totem-escarabajo
+          path: |
+            proyecto/build/libs/*.jar
+            !proyecto/build/libs/*-sources.jar
